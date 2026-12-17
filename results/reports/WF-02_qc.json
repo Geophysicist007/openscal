@@ -1,0 +1,138 @@
+{
+  "name": "WF-02",
+  "status": "NOT USABLE AS RECORDED",
+  "flags": [
+    {
+      "check": "integrity",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Record integrity",
+      "reason": "Time ordered, no large logging gaps, cumulative readings never decrease.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pv_consistency",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "PV injected consistent",
+      "reason": "Pumped volume / logged PV = 17.24 cm3, matching the pore volume within 0.0%.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "mass_balance",
+      "severity": "FAIL",
+      "category": "measurement",
+      "title": "Fluid is going missing (likely leak)",
+      "reason": "From about 70 min onwards, produced volume falls behind injected volume at 0.010 cm3/min; by the end 1.01 cm3 (1.2% of all fluid injected, 5.9% of the pore volume) is unaccounted for. With incompressible fluids what goes in must come out, so fluid is escaping or not being counted. Saturations from material balance after 70 min can be wrong by up to 0.059.",
+      "recommendation": "Pressure-test lines, fittings and the separator; correct or discard material-balance saturations after the leak started.",
+      "t_start": 70.4322033898305,
+      "t_end": 172.0,
+      "evidence": {
+        "leak_rate_ccmin": 0.009992485978752717,
+        "lost_cc": 1.0149147835199264,
+        "start_min": 70.4322033898305
+      }
+    },
+    {
+      "check": "saturation_bounds",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Saturations physical",
+      "reason": "Material-balance brine saturation stays between 0.200 and 0.705.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "breakthrough",
+      "severity": "INFO",
+      "category": "physics",
+      "title": "Brine breakthrough",
+      "reason": "Breakthrough at 0.392 PV (14 min); 6.65 cm3 of oil produced before it (48% of the oil initially in place). Production before breakthrough matches injection within 1%.",
+      "recommendation": "",
+      "t_start": 13.5,
+      "t_end": null,
+      "evidence": {
+        "pv": 0.3915643190954559,
+        "t": 13.5
+      }
+    },
+    {
+      "check": "pressure_spikes",
+      "severity": "WARNING",
+      "category": "measurement",
+      "title": "3 spike(s) in \u0394P",
+      "reason": "\u0394P jumped away from its trend and straight back at 32 min, 53 min, 132 min. Largest: +1.63 kPa (+11% of the reading) at 32 min. Fluid in a core cannot change its flow resistance and change it back within one logging interval at constant rate, so these are measurement artefacts: gas in the transducer lines, electrical noise or valve switching.",
+      "recommendation": "Exclude these samples (listed in the QC log); bleed the transducer lines; check grounding.",
+      "t_start": 32.5,
+      "t_end": 131.5,
+      "evidence": {
+        "rows": [
+          65,
+          106,
+          263
+        ],
+        "sizes_kpa": [
+          1.6332000000000004,
+          -1.5443999999999996,
+          -1.3588000000000005
+        ],
+        "noise_kpa": 0.029651999999999366
+      }
+    },
+    {
+      "check": "pressure_step",
+      "severity": "WARNING",
+      "category": "measurement",
+      "title": "Sudden level shift in \u0394P",
+      "reason": "\u0394P shifted by +0.77 kPa (+7%) at about 119.8 min and stayed there, with no change in injection. Changes inside the core are gradual at constant rate; an abrupt, lasting shift usually means a transducer re-zero, a valve operation, or a line partly blocking or clearing.",
+      "recommendation": "Check the lab notebook for actions at this time; if none, inspect lines and re-zero the transducer before using \u0394P after this point.",
+      "t_start": 119.5,
+      "t_end": null,
+      "evidence": {
+        "shift_kpa": 0.7693000000000012
+      }
+    },
+    {
+      "check": "pressure_drift",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "\u0394P settles in every long stage",
+      "reason": "Late-stage \u0394P trends slow down as expected for a displacement.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "end_effect_risk",
+      "severity": "INFO",
+      "category": "physics",
+      "title": "Moderate end-effect risk (stage 0)",
+      "reason": "Capillary pressure scale \u2248 1.81 kPa (median |Pc| of the model curve) is 16% of the \u0394P at the end of stage 0 (11.66 kPa). Expect a small bias in \u0394P-based results; a rate bump would show how large.",
+      "recommendation": "Add a high-rate bump at the end of the test to measure the effect.",
+      "t_start": 0.0,
+      "t_end": 172.0,
+      "evidence": {
+        "stages": [
+          0
+        ],
+        "N": [
+          0.15515987410607215
+        ],
+        "pc_kpa": 1.8093658399131394,
+        "dp_kpa": [
+          11.6613
+        ],
+        "pc_source": "median |Pc| of the model curve"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+severity,category,check,finding,from_min,to_min,reason,recommendation
+INFO,physics,end_effect_risk,Moderate end-effect risk (stage 0),0.0,172.0,Capillary pressure scale ≈ 1.81 kPa (median |Pc| of the model curve) is 16% of the ΔP at the end of stage 0 (10.98 kPa). Expect a small bias in ΔP-based results; a rate bump would show how large.,Add a high-rate bump at the end of the test to measure the effect.
+INFO,physics,breakthrough,Brine breakthrough,13.5,,Breakthrough at 0.392 PV (14 min); 6.65 cm3 of oil produced before it (48% of the oil initially in place). Production before breakthrough matches injection within 1%.,
+PASS,integrity,integrity,Record integrity,,,"Time ordered, no large logging gaps, cumulative readings never decrease.",
+PASS,integrity,pv_consistency,PV injected consistent,,,"Pumped volume / logged PV = 17.24 cm3, matching the pore volume within 0.0%.",
+PASS,measurement,mass_balance,Volume balance closes,,,Injected minus produced stays at +0.00 cm3 (recorded dead volume 0.00 cm3) with no trend.,
+PASS,integrity,saturation_bounds,Saturations physical,,,Material-balance brine saturation stays between 0.200 and 0.676.,
+PASS,measurement,pressure_spikes,No pressure spikes,,,No ΔP sample departs from its local trend by more than 6× the noise level (0.030 kPa).,
+PASS,measurement,pressure_step,No level shifts in ΔP,,,ΔP changes only gradually away from rate changes and breakthrough.,
+PASS,measurement,pressure_drift,ΔP settles in every long stage,,,Late-stage ΔP trends slow down as expected for a displacement.,

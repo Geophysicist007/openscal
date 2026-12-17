@@ -1,0 +1,116 @@
+{
+  "config": {
+    "core": {
+      "length_cm": 7.6,
+      "diameter_cm": 3.8,
+      "porosity": 0.2,
+      "perm_md": 200.0,
+      "name": "Berea-like plug"
+    },
+    "fluids": {
+      "mu_w_cp": 1.0,
+      "mu_n_cp": 5.0,
+      "name_w": "brine",
+      "name_n": "oil"
+    },
+    "relperm": {
+      "model": "CoreyRelPerm",
+      "swc": 0.2,
+      "snr": 0.3,
+      "krw_max": 0.3,
+      "krn_max": 0.85,
+      "nw": 3.0,
+      "nn": 2.0
+    },
+    "pc": {
+      "model": "SkjaevelandPc",
+      "swr": 0.2,
+      "snr": 0.3,
+      "cw_kpa": 2.0,
+      "aw": 0.4,
+      "co_kpa": -1.0,
+      "an": 0.4,
+      "se_min": 0.02
+    },
+    "n_cells": 100
+  },
+  "stages": [
+    {
+      "rate_ccmin": 0.5,
+      "f_w": 0.02,
+      "duration_pv": 20.0,
+      "duration_min": null,
+      "until_steady": true,
+      "ss_tol": 0.0001,
+      "hold_pv": 1.0,
+      "label": "f_w=0.02"
+    },
+    {
+      "rate_ccmin": 0.5,
+      "f_w": 0.1,
+      "duration_pv": 20.0,
+      "duration_min": null,
+      "until_steady": true,
+      "ss_tol": 0.0001,
+      "hold_pv": 1.0,
+      "label": "f_w=0.1"
+    },
+    {
+      "rate_ccmin": 0.5,
+      "f_w": 0.3,
+      "duration_pv": 20.0,
+      "duration_min": null,
+      "until_steady": true,
+      "ss_tol": 0.0001,
+      "hold_pv": 1.0,
+      "label": "f_w=0.3"
+    },
+    {
+      "rate_ccmin": 0.5,
+      "f_w": 0.5,
+      "duration_pv": 20.0,
+      "duration_min": null,
+      "until_steady": true,
+      "ss_tol": 0.0001,
+      "hold_pv": 1.0,
+      "label": "f_w=0.5"
+    },
+    {
+      "rate_ccmin": 0.5,
+      "f_w": 0.7,
+      "duration_pv": 20.0,
+      "duration_min": null,
+      "until_steady": true,
+      "ss_tol": 0.0001,
+      "hold_pv": 1.0,
+      "label": "f_w=0.7"
+    },
+    {
+      "rate_ccmin": 0.5,
+      "f_w": 0.9,
+      "duration_pv": 20.0,
+      "duration_min": null,
+      "until_steady": true,
+      "ss_tol": 0.0001,
+      "hold_pv": 1.0,
+      "label": "f_w=0.9"
+    },
+    {
+      "rate_ccmin": 0.5,
+      "f_w": 1.0,
+      "duration_pv": 20.0,
+      "duration_min": null,
+      "until_steady": true,
+      "ss_tol": 0.0001,
+      "hold_pv": 1.0,
+      "label": "f_w=1"
+    }
+  ],
+  "pore_volume_cc": 17.238547208777913,
+  "s_init_mean": 0.19999999999999996,
+  "stats": {
+    "steps": 1822,
+    "rejected": 0,
+    "newton_iters": 3819
+  }
+}

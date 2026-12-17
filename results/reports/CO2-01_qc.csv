@@ -1,0 +1,10 @@
+severity,category,check,finding,from_min,to_min,reason,recommendation
+WARNING,physics,end_effect_risk,High end-effect risk (stage 0),0.0,78.25,"Capillary pressure scale ≈ 2.12 kPa (median |Pc| of the model curve) is 56% of the ΔP at the end of stage 0 (3.80 kPa). At this ratio the outlet holds back the wetting phase over a measurable part of the core: ΔP is inflated and saturations are non-uniform, so end-point and steady-state relative permeabilities from ΔP will be biased low.",Raise the rate (the effect shrinks roughly as 1/rate) or use a longer core; measure ΔP across internal taps and saturation in situ; or interpret by history matching with Pc included.
+INFO,physics,breakthrough,CO2 breakthrough,2.75,,Breakthrough at 0.351 PV (2.8 min); 13.45 cm3 of brine produced before it (34% of the brine initially in place). Production before breakthrough matches injection within 2%.,
+PASS,integrity,integrity,Record integrity,,,"Time ordered, no large logging gaps, cumulative readings never decrease.",
+PASS,integrity,pv_consistency,PV injected consistent,,,"Pumped volume / logged PV = 39.13 cm3, matching the pore volume within 0.0%.",
+PASS,measurement,mass_balance,Volume balance closes,,,Injected minus produced stays at +0.00 cm3 (recorded dead volume 0.00 cm3) with no trend.,
+PASS,integrity,saturation_bounds,Saturations physical,,,Material-balance brine saturation stays between 0.447 and 1.001.,
+PASS,measurement,pressure_spikes,No pressure spikes,,,No ΔP sample departs from its local trend by more than 6× the noise level (0.015 kPa).,
+PASS,measurement,pressure_step,No level shifts in ΔP,,,ΔP changes only gradually away from rate changes and breakthrough.,
+PASS,measurement,pressure_drift,ΔP settles in every long stage,,,Late-stage ΔP trends slow down as expected for a displacement.,

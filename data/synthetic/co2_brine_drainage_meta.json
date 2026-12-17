@@ -1,0 +1,53 @@
+{
+  "config": {
+    "core": {
+      "length_cm": 15.0,
+      "diameter_cm": 3.8,
+      "porosity": 0.23,
+      "perm_md": 1500.0,
+      "name": "Bentheimer-like plug"
+    },
+    "fluids": {
+      "mu_w_cp": 0.6,
+      "mu_n_cp": 0.045,
+      "name_w": "brine",
+      "name_n": "CO2"
+    },
+    "relperm": {
+      "model": "CoreyRelPerm",
+      "swc": 0.15,
+      "snr": 0.0,
+      "krw_max": 1.0,
+      "krn_max": 0.4,
+      "nw": 4.0,
+      "nn": 2.0
+    },
+    "pc": {
+      "model": "BrooksCoreyPc",
+      "swr": 0.15,
+      "pe_kpa": 1.5,
+      "lam": 2.0,
+      "se_min": 0.02
+    },
+    "n_cells": 100
+  },
+  "stages": [
+    {
+      "rate_ccmin": 5.0,
+      "f_w": 0.0,
+      "duration_pv": 10.0,
+      "duration_min": null,
+      "until_steady": false,
+      "ss_tol": 0.0001,
+      "hold_pv": 0.0,
+      "label": "CO2 injection"
+    }
+  ],
+  "pore_volume_cc": 39.12696570413408,
+  "s_init_mean": 1.0,
+  "stats": {
+    "steps": 775,
+    "rejected": 1,
+    "newton_iters": 1965
+  }
+}

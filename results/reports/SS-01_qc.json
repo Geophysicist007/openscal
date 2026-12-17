@@ -1,0 +1,232 @@
+{
+  "name": "SS-01",
+  "status": "PASS - see notes",
+  "flags": [
+    {
+      "check": "integrity",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Record integrity",
+      "reason": "Time ordered, no large logging gaps, cumulative readings never decrease.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pv_consistency",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "PV injected consistent",
+      "reason": "Pumped volume / logged PV = 17.24 cm3, matching the pore volume within 0.0%.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "mass_balance",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "Volume balance closes",
+      "reason": "Injected minus produced stays at +0.00 cm3 (recorded dead volume 0.00 cm3) with no trend.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "saturation_bounds",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Saturations physical",
+      "reason": "Material-balance brine saturation stays between 0.200 and 0.690.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "breakthrough",
+      "severity": "PASS",
+      "category": "physics",
+      "title": "Brine arrives at outlet (stage 0)",
+      "reason": "During co-injection stage 0 the brine first reached the outlet at 189 min (5.48 PV injected in total).",
+      "recommendation": "",
+      "t_start": 189.0,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "breakthrough",
+      "severity": "PASS",
+      "category": "physics",
+      "title": "Brine arrives at outlet (stage 1)",
+      "reason": "During co-injection stage 1 the brine first reached the outlet at 240 min (6.96 PV injected in total).",
+      "recommendation": "",
+      "t_start": 240.0,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_spikes",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No pressure spikes",
+      "reason": "No \u0394P sample departs from its local trend by more than 6\u00d7 the noise level (0.030 kPa).",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_step",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No level shifts in \u0394P",
+      "reason": "\u0394P changes only gradually away from rate changes and breakthrough.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_drift",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "\u0394P settles in every long stage",
+      "reason": "Late-stage \u0394P trends slow down as expected for a displacement.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "steady_state",
+      "severity": "PASS",
+      "category": "procedure",
+      "title": "Stage 0 at steady state",
+      "reason": "Outflow 1.8% brine vs 2.0% injected; \u0394P stable within 0.0%/PV.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "steady_state",
+      "severity": "PASS",
+      "category": "procedure",
+      "title": "Stage 1 at steady state",
+      "reason": "Outflow 10.0% brine vs 10.0% injected; \u0394P stable within 0.7%/PV.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "steady_state",
+      "severity": "PASS",
+      "category": "procedure",
+      "title": "Stage 2 at steady state",
+      "reason": "Outflow 30.0% brine vs 30.0% injected; \u0394P stable within 0.4%/PV.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "steady_state",
+      "severity": "PASS",
+      "category": "procedure",
+      "title": "Stage 3 at steady state",
+      "reason": "Outflow 50.3% brine vs 50.0% injected; \u0394P stable within 0.4%/PV.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "steady_state",
+      "severity": "PASS",
+      "category": "procedure",
+      "title": "Stage 4 at steady state",
+      "reason": "Outflow 69.8% brine vs 70.0% injected; \u0394P stable within 0.5%/PV.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "steady_state",
+      "severity": "PASS",
+      "category": "procedure",
+      "title": "Stage 5 at steady state",
+      "reason": "Outflow 90.0% brine vs 90.0% injected; \u0394P stable within 0.6%/PV.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "end_effect_risk",
+      "severity": "INFO",
+      "category": "physics",
+      "title": "Moderate end-effect risk (stages 0, 1, 3, 4, 5, 6)",
+      "reason": "Capillary pressure scale \u2248 1.81 kPa (median |Pc| of the model curve) is 5\u201318% of the \u0394P at the end of stages 0, 1, 3, 4, 5, 6 (10.20\u201336.13 kPa). Expect a small bias in \u0394P-based results; a rate bump would show how large.",
+      "recommendation": "Add a high-rate bump at the end of the test to measure the effect.",
+      "t_start": 0.0,
+      "t_end": 1236.0,
+      "evidence": {
+        "stages": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "N": [
+          0.06701354962641257,
+          0.0549625103254295,
+          0.05007932023008965,
+          0.056880409931252415,
+          0.0793581508733833,
+          0.17747580577863065
+        ],
+        "pc_kpa": 1.8093658399131394,
+        "dp_kpa": [
+          27.0,
+          32.92,
+          36.13,
+          31.810000000000002,
+          22.8,
+          10.195
+        ],
+        "pc_source": "median |Pc| of the model curve"
+      }
+    },
+    {
+      "check": "end_effect_risk",
+      "severity": "PASS",
+      "category": "physics",
+      "title": "Low end-effect risk (stage 2)",
+      "reason": "Capillary pressure scale \u2248 1.81 kPa (median |Pc| of the model curve) is 5% of the \u0394P at the end of stage 2 (37.02 kPa). Viscous forces dominate; the end effect is negligible.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {
+        "stages": [
+          2
+        ],
+        "N": [
+          0.04887536034341273
+        ],
+        "pc_kpa": 1.8093658399131394,
+        "dp_kpa": [
+          37.02
+        ],
+        "pc_source": "median |Pc| of the model curve"
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "name": "SCA2016-C3",
+  "status": "USABLE WITH CAVEATS",
+  "flags": [
+    {
+      "check": "integrity",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Record integrity",
+      "reason": "Time ordered, no large logging gaps, cumulative readings never decrease.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pv_consistency",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "PV injected consistent",
+      "reason": "Pumped volume / logged PV = 25.13 cm3, matching the pore volume within 0.0%.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "mass_balance",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "Volume balance closes",
+      "reason": "Injected minus produced stays at +0.00 cm3 (recorded dead volume 0.00 cm3) with no trend.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "saturation_bounds",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Saturations physical",
+      "reason": "Material-balance brine saturation stays between 0.200 and 0.718.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "breakthrough",
+      "severity": "INFO",
+      "category": "physics",
+      "title": "Water breakthrough",
+      "reason": "Breakthrough at 0.288 PV (434 min); 7.22 cm3 of oil produced before it (36% of the oil initially in place). Production before breakthrough matches injection within 0%.",
+      "recommendation": "",
+      "t_start": 434.0,
+      "t_end": null,
+      "evidence": {
+        "pv": 0.2878051982215949,
+        "t": 434.0
+      }
+    },
+    {
+      "check": "pressure_spikes",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No pressure spikes",
+      "reason": "No \u0394P sample departs from its local trend by more than 6\u00d7 the noise level (0.001 kPa).",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_step",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No level shifts in \u0394P",
+      "reason": "\u0394P changes only gradually away from rate changes and breakthrough.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_drift",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "\u0394P settles in every long stage",
+      "reason": "Late-stage \u0394P trends slow down as expected for a displacement.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "end_effect_risk",
+      "severity": "WARNING",
+      "category": "physics",
+      "title": "High end-effect risk (stages 0\u20134)",
+      "reason": "Capillary pressure scale \u2248 54.95 kPa (median |Pc| of the benchmark curve) is 30\u20132006% of the \u0394P at the end of stages 0\u20134 (2.74\u2013185.98 kPa). At this ratio the outlet holds back the wetting phase over a measurable part of the core: \u0394P is inflated and saturations are non-uniform, so end-point and steady-state relative permeabilities from \u0394P will be biased low.",
+      "recommendation": "Raise the rate (the effect shrinks roughly as 1/rate) or use a longer core; measure \u0394P across internal taps and saturation in situ; or interpret by history matching with Pc included.",
+      "t_start": 0.0,
+      "t_end": 1560.0,
+      "evidence": {
+        "stages": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "N": [
+          20.06479978568592,
+          2.6099460740385854,
+          0.7113896911065983,
+          0.38152705619436866,
+          0.2954447249720528
+        ],
+        "pc_kpa": 54.94580645161289,
+        "dp_kpa": [
+          2.738417878,
+          21.052468094327597,
+          77.23728237633334,
+          144.015491325,
+          185.97660343
+        ],
+        "pc_source": "median |Pc| of the benchmark curve"
+      }
+    },
+    {
+      "check": "rate_bump",
+      "severity": "WARNING",
+      "category": "physics",
+      "title": "End effect confirmed by rate bump (stage 1)",
+      "reason": "Raising the rate from 0.0167 to 0.167 cm3/min released 0.54 cm3 of extra oil (2.2% of PV) in the first 0.50 PV, beyond the previous stage's tail trend. That oil was held near the outlet by capillary forces: the end effect was present at 0.0167 cm3/min, and saturations from that stage are biased by about 0.022. \u0394P rose \u00d77.68 for a \u00d710.0 rate increase; without capillary effects and at fixed saturation it would rise \u00d710.0.",
+      "recommendation": "Take residual saturation from the highest-rate stage; correct or history-match the lower-rate data rather than using them directly.",
+      "t_start": 601.0,
+      "t_end": 780.0,
+      "evidence": {
+        "rate_ratio": 9.999999999999893,
+        "dp_ratio": 7.676540731974102,
+        "extra_cc": 0.5422781505619967,
+        "ds": 0.02157656204816821
+      }
+    },
+    {
+      "check": "rate_bump",
+      "severity": "WARNING",
+      "category": "physics",
+      "title": "End effect confirmed by rate bump (stage 2)",
+      "reason": "Raising the rate from 0.167 to 1.17 cm3/min released 0.92 cm3 of extra oil (3.6% of PV) in the first 0.46 PV, beyond the previous stage's tail trend. That oil was held near the outlet by capillary forces: the end effect was present at 0.167 cm3/min, and saturations from that stage are biased by about 0.036. \u0394P rose \u00d73.67 for a \u00d77.0 rate increase; without capillary effects and at fixed saturation it would rise \u00d77.0.",
+      "recommendation": "Take residual saturation from the highest-rate stage; correct or history-match the lower-rate data rather than using them directly.",
+      "t_start": 781.0,
+      "t_end": 960.0,
+      "evidence": {
+        "rate_ratio": 6.999997840000208,
+        "dp_ratio": 3.6673115530184193,
+        "extra_cc": 0.9171156400204024,
+        "ds": 0.036490871874033576
+      }
+    },
+    {
+      "check": "rate_bump",
+      "severity": "WARNING",
+      "category": "physics",
+      "title": "End effect confirmed by rate bump (stage 3)",
+      "reason": "Raising the rate from 1.17 to 3.33 cm3/min released 0.31 cm3 of extra oil (1.2% of PV) in the first 0.40 PV, beyond the previous stage's tail trend. That oil was held near the outlet by capillary forces: the end effect was present at 1.17 cm3/min, and saturations from that stage are biased by about 0.012. \u0394P rose \u00d71.86 for a \u00d72.9 rate increase; without capillary effects and at fixed saturation it would rise \u00d72.9.",
+      "recommendation": "Take residual saturation from the highest-rate stage; correct or history-match the lower-rate data rather than using them directly.",
+      "t_start": 961.0,
+      "t_end": 1260.0,
+      "evidence": {
+        "rate_ratio": 2.8571432244899206,
+        "dp_ratio": 1.8642500561942212,
+        "extra_cc": 0.3085322174289926,
+        "ds": 0.0122761068767319
+      }
+    },
+    {
+      "check": "rate_bump",
+      "severity": "PASS",
+      "category": "physics",
+      "title": "Rate bump shows no end effect (stage 4)",
+      "reason": "Raising the rate \u00d71.5 produced no significant extra oil (0.09 cm3). \u0394P rose \u00d71.29 for a \u00d71.5 rate increase; without capillary effects and at fixed saturation it would rise \u00d71.5.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {
+        "rate_ratio": 1.500000090000012,
+        "dp_ratio": 1.2916120866127827,
+        "extra_cc": 0.09174100076490967,
+        "ds": 0.0036502584389831814
+      }
+    }
+  ]
+}

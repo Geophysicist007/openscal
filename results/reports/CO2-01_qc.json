@@ -1,0 +1,120 @@
+{
+  "name": "CO2-01",
+  "status": "USABLE WITH CAVEATS",
+  "flags": [
+    {
+      "check": "integrity",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Record integrity",
+      "reason": "Time ordered, no large logging gaps, cumulative readings never decrease.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pv_consistency",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "PV injected consistent",
+      "reason": "Pumped volume / logged PV = 39.13 cm3, matching the pore volume within 0.0%.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "mass_balance",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "Volume balance closes",
+      "reason": "Injected minus produced stays at +0.00 cm3 (recorded dead volume 0.00 cm3) with no trend.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "saturation_bounds",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Saturations physical",
+      "reason": "Material-balance brine saturation stays between 0.447 and 1.001.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "breakthrough",
+      "severity": "INFO",
+      "category": "physics",
+      "title": "CO2 breakthrough",
+      "reason": "Breakthrough at 0.351 PV (2.8 min); 13.45 cm3 of brine produced before it (34% of the brine initially in place). Production before breakthrough matches injection within 2%.",
+      "recommendation": "",
+      "t_start": 2.75,
+      "t_end": null,
+      "evidence": {
+        "pv": 0.35142004376146135,
+        "t": 2.75
+      }
+    },
+    {
+      "check": "pressure_spikes",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No pressure spikes",
+      "reason": "No \u0394P sample departs from its local trend by more than 6\u00d7 the noise level (0.015 kPa).",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_step",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No level shifts in \u0394P",
+      "reason": "\u0394P changes only gradually away from rate changes and breakthrough.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_drift",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "\u0394P settles in every long stage",
+      "reason": "Late-stage \u0394P trends slow down as expected for a displacement.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "end_effect_risk",
+      "severity": "WARNING",
+      "category": "physics",
+      "title": "High end-effect risk (stage 0)",
+      "reason": "Capillary pressure scale \u2248 2.12 kPa (median |Pc| of the model curve) is 56% of the \u0394P at the end of stage 0 (3.80 kPa). At this ratio the outlet holds back the wetting phase over a measurable part of the core: \u0394P is inflated and saturations are non-uniform, so end-point and steady-state relative permeabilities from \u0394P will be biased low.",
+      "recommendation": "Raise the rate (the effect shrinks roughly as 1/rate) or use a longer core; measure \u0394P across internal taps and saturation in situ; or interpret by history matching with Pc included.",
+      "t_start": 0.0,
+      "t_end": 78.25,
+      "evidence": {
+        "stages": [
+          0
+        ],
+        "N": [
+          0.55824219567359
+        ],
+        "pc_kpa": 2.1213203435596424,
+        "dp_kpa": [
+          3.8000000000000003
+        ],
+        "pc_source": "median |Pc| of the model curve"
+      }
+    }
+  ]
+}

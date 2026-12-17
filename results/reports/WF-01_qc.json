@@ -1,0 +1,120 @@
+{
+  "name": "WF-01",
+  "status": "PASS - see notes",
+  "flags": [
+    {
+      "check": "integrity",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Record integrity",
+      "reason": "Time ordered, no large logging gaps, cumulative readings never decrease.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pv_consistency",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "PV injected consistent",
+      "reason": "Pumped volume / logged PV = 17.24 cm3, matching the pore volume within 0.0%.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "mass_balance",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "Volume balance closes",
+      "reason": "Injected minus produced stays at +0.00 cm3 (recorded dead volume 0.00 cm3) with no trend.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "saturation_bounds",
+      "severity": "PASS",
+      "category": "integrity",
+      "title": "Saturations physical",
+      "reason": "Material-balance brine saturation stays between 0.200 and 0.676.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "breakthrough",
+      "severity": "INFO",
+      "category": "physics",
+      "title": "Brine breakthrough",
+      "reason": "Breakthrough at 0.392 PV (14 min); 6.65 cm3 of oil produced before it (48% of the oil initially in place). Production before breakthrough matches injection within 1%.",
+      "recommendation": "",
+      "t_start": 13.5,
+      "t_end": null,
+      "evidence": {
+        "pv": 0.3915643190954559,
+        "t": 13.5
+      }
+    },
+    {
+      "check": "pressure_spikes",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No pressure spikes",
+      "reason": "No \u0394P sample departs from its local trend by more than 6\u00d7 the noise level (0.030 kPa).",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_step",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "No level shifts in \u0394P",
+      "reason": "\u0394P changes only gradually away from rate changes and breakthrough.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "pressure_drift",
+      "severity": "PASS",
+      "category": "measurement",
+      "title": "\u0394P settles in every long stage",
+      "reason": "Late-stage \u0394P trends slow down as expected for a displacement.",
+      "recommendation": "",
+      "t_start": null,
+      "t_end": null,
+      "evidence": {}
+    },
+    {
+      "check": "end_effect_risk",
+      "severity": "INFO",
+      "category": "physics",
+      "title": "Moderate end-effect risk (stage 0)",
+      "reason": "Capillary pressure scale \u2248 1.81 kPa (median |Pc| of the model curve) is 16% of the \u0394P at the end of stage 0 (10.98 kPa). Expect a small bias in \u0394P-based results; a rate bump would show how large.",
+      "recommendation": "Add a high-rate bump at the end of the test to measure the effect.",
+      "t_start": 0.0,
+      "t_end": 172.0,
+      "evidence": {
+        "stages": [
+          0
+        ],
+        "N": [
+          0.16478741711412925
+        ],
+        "pc_kpa": 1.8093658399131394,
+        "dp_kpa": [
+          10.98
+        ],
+        "pc_source": "median |Pc| of the model curve"
+      }
+    }
+  ]
+}
